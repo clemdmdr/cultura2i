@@ -1,0 +1,529 @@
+/* Conteneur de la carte film / série */
+.card {
+    width: 140px;
+    height: 210px;
+    background-color: #333333;
+    border-radius: 8px;
+    position: relative; /* pour pouvoir positionner la note par-dessus */
+    cursor: pointer;
+    overflow: hidden; /* l'affiche ne dépasse pas la carte */
+}
+
+/* Affiche du film / série */
+.card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* l'image remplit toute la carte sans se déformer */
+    border-radius: 8px;
+}
+
+/* Note en haut à droite par-dessus l'affiche */
+.card .note {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    color: #F5A623;
+    font-size: 13px;
+    font-weight: 700;
+    text-shadow: 1px 1px 3px #000000, -1px -1px 3px #000000;
+}
+
+/* Ligne de cartes (Films du moment, etc...) */
+.liste-cards {
+    display: flex;
+    gap: 16px;
+    overflow-x: auto; /* scroll horizontal si trop de cartes */
+    scrollbar-width: none; /* on cache la scrollbar -> pur esthetisme */
+}
+
+/* Grande card fiche film / série */
+.card-fiche {
+    background-color: #141414;
+    border-radius: 12px;
+    padding: 24px;
+    display: flex;
+    align-items: stretch;
+    gap: 24px;
+    width: 90%;
+    margin: 0 auto;
+    overflow: hidden;
+}
+
+/* Affiche dans la card fiche */
+.card-fiche .affiche {
+    width: 160px;
+    height: 240px;
+    background-color: #333333;
+    border-radius: 8px;
+    flex-shrink: 0; /* l'affiche ne rétrécit pas */
+    position: relative;
+    overflow: hidden;
+
+}
+
+
+.card-fiche .affiche img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 8px;
+    display: block;
+}
+
+/* Icone coeur sur l'affiche */
+.card-fiche .affiche .like {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    color: #555555;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+/* Coeur liké */
+.card-fiche .affiche .like.actif {
+    color: #E50914;
+}
+
+/* Infos à droite de l'affiche */
+.card-fiche .infos {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+    overflow: hidden;
+}
+
+/* Titre du film */
+.card-fiche .infos h1 {
+    font-size: 32px;
+    font-weight: 700;
+    color: #FFFFFF;
+}
+
+/* Date et réalisateur */
+.card-fiche .infos .meta {
+    color: #555555;
+    font-size: 13px;
+}
+
+/* Synopsis */
+.card-fiche .infos .synopsis {
+    color: #CCCCCC;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* Checkbox Vu */
+.card-fiche .checkbox-vu {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #CCCCCC;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.card-fiche input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: #E50914; /* couleur de la checkbox cochée */
+    cursor: pointer;
+}
+
+/* Mettre les boutons à droite */
+.card-fiche .actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: flex-end;
+}
+
+/* Bouton Watchlist */
+.btn-watchlist {
+    background-color: #1A1A1A;
+    color: #FFFFFF;
+    border: 1px solid #333333;
+    border-radius: 8px;
+    padding: 10px 20px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+/* Bouton Trailer */
+.btn-trailer {
+    background-color: #E50914;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 20px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+/* Étoiles de notation */
+.etoiles {
+    display: flex;
+    gap: 6px;
+    color: #F5A623;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+/* Conteneur des badges plateformes */
+.liste-plateformes {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+/* Badge plateforme */
+.badge-plateforme {
+    background-color: #1A1A1A;
+    color: #FFFFFF;
+    border: 1px solid #333333;
+    border-radius: 20px;
+    padding: 8px 20px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+    text-decoration: none;
+}
+
+.badge-plateforme:hover{
+    background-color: #FFFFFF;
+    color: #000000;
+    border-color: #FFFFFF;
+}
+
+/* Badge actif (plateforme sélectionnée) */
+.badge-plateforme.actif {
+    background-color: #E50914;
+    border-color: #E50914;
+}
+
+/* Conteneur tableau détails */
+.table-details {
+    background-color: #141414;
+    border-radius: 12px;
+    width: 90%;
+    margin: 0 auto;
+    overflow: hidden;
+}
+
+/* Chaque ligne du tableau */
+.table-details table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.table-details tr {
+    border-bottom: 1px solid #333333;
+}
+
+/* Dernière ligne sans bordure */
+.table-details tr:last-child {
+    border-bottom: none;
+}
+
+/* Colonne labels (Réalisateur, Durée...) */
+.table-details td:first-child {
+    color: #555555;
+    font-size: 13px;
+    padding: 16px 20px;
+    width: 160px;
+    border-right: 1px solid #333333;
+}
+
+/* Colonne valeurs */
+.table-details td:last-child {
+    color: #FFFFFF;
+    font-size: 14px;
+    padding: 16px 20px;
+}
+
+/* En-tête section critiques */
+.section-critiques {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+/* Bouton écrire une critique */
+.btn-critique {
+    background-color: #1A1A1A;
+    color: #FFFFFF;
+    border: 1px solid #333333;
+    border-radius: 8px;
+    padding: 10px 20px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+/* Carte critique individuelle */
+.card-critique {
+    background-color: #141414;
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 16px;
+    width: 90%;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Ligne du haut : avatar + username + date + étoiles */
+.card-critique .critique-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Photo de profil */
+.card-critique .avatar {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background-color: #333333;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #eee;
+    font-weight: 700;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+}
+
+/* Nom utilisateur */
+.card-critique .username {
+    color: #FFFFFF;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* Date */
+.card-critique .date {
+    color: #555555;
+    font-size: 12px;
+}
+
+/* Étoiles à droite */
+.card-critique .note {
+    margin-left: auto;
+    color: #F5A623;
+    font-size: 18px;
+}
+
+/* Texte de la critique */
+.card-critique .texte {
+    color: #CCCCCC;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* CSS du carrousel pour scroll horizontalement */
+.carrousel-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 0 40px;
+}
+
+.fleche-gauche, .fleche-droite {
+    background-color: rgba(0,0,0,0.7);
+    color: #FFFFFF;
+    border: none;
+    width: 40px;
+    font-size: 28px;
+    cursor: pointer;
+    z-index: 10;
+}
+
+.fleche-gauche { left: 0; }
+.fleche-droite { right: 0; }
+
+
+/* Le hero d'une fiche de films */
+.fiche-hero {
+    padding-top: 80px;
+    padding-bottom: 40px;
+    min-height: 400px;
+}
+
+/* Correction card-fiche pour le hero : pas de max-height, titre sur plusieurs lignes */
+.card-fiche {
+    max-height: none !important;
+}
+
+.card-fiche .infos h1 {
+    white-space: normal;
+}
+
+.card-fiche .affiche {
+    width: 200px;
+    height: 300px;
+}
+
+/* Bouton watchlist actif */
+.btn-watchlist.actif {
+    background-color: #1a3a1a;
+    border-color: #2d6a2d;
+    color: #6fcf6f;
+}
+
+/* Corps de la fiche */
+.fiche-body {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 32px 24px 60px;
+}
+
+.fiche-section {
+    margin-bottom: 48px;
+}
+
+.fiche-section-titre {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #fff;
+    margin: 0 0 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #E50914;
+    display: inline-block;
+}
+
+/* Plateformes : ou regarder  */
+.badge-plateforme-logo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    background: #1a1a1a;
+    border: 1px solid #333;
+    border-radius: 10px;
+    padding: 10px 14px;
+    min-width: 80px;
+}
+.badge-plateforme-logo img {
+    width: 48px;
+    height: 48px;
+    border-radius: 8px;
+    object-fit: cover;
+}
+.badge-plateforme-logo span {
+    color: #ccc;
+    font-size: 0.72rem;
+    text-align: center;
+}
+
+/* Casting : photos + nom acteur + nom personnage */
+.fiche-casting {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+.casting-card {
+    width: 86px;
+    text-align: center;
+}
+.casting-card img {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+    margin: 0 auto 6px;
+}
+.casting-placeholder {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: #2a2a2a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    margin: 0 auto 6px;
+}
+.casting-nom {
+    color: #eee;
+    font-size: 0.75rem;
+    font-weight: 600;
+    margin: 0 0 2px;
+}
+.casting-role {
+    color: #777;
+    font-size: 0.7rem;
+    margin: 0;
+}
+
+/* Formulaire Avis */
+.form-avis {
+    background: #111;
+    border: 1px solid #2a2a2a;
+    border-radius: 10px;
+    padding: 20px;
+}
+
+.etoiles-interactives {
+    margin-bottom: 12px;
+}
+
+.etoile-input {
+    font-size: 1.8rem;
+    cursor: pointer;
+    color: #444;
+    transition: color 0.15s;
+}
+
+.etoile-input.active,
+.etoile-input.hover {
+    color: #F5A623;
+}
+
+.form-avis textarea {
+    width: 100%;
+    min-height: 80px;
+    background: #1a1a1a;
+    border: 1px solid #333;
+    color: #eee;
+    border-radius: 6px;
+    padding: 10px;
+    font-size: 0.9rem;
+    resize: vertical;
+    box-sizing: border-box;
+}
+
+.btn-submit-avis {
+    margin-top: 12px;
+    background: #E50914;
+    color: #fff;
+    border: none;
+    padding: 10px 24px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: background 0.2s;
+}
+
+.btn-submit-avis:hover {
+    background: #c0070f;
+}
+
+/* DIVERS */
+.discret {
+    color: #666;
+    font-size: 0.88rem;
+}
+
+/* Grille de résultats de recherche */
+.grille-recherche {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+}

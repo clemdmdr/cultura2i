@@ -1,0 +1,104 @@
+/* Barre de navigation principale */
+nav {
+    background-color: #1A1A1A;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 40px;
+    height: 70px;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+}
+
+/* Partie gauche : logo + liens Films / Séries */
+.nav-gauche {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+}
+
+/* Logo */
+.nav-gauche img {
+    height: 50px;
+}
+
+/* Liens Films et Séries */
+.nav-gauche a {
+    color: #FFFFFF;
+    text-decoration: none;
+    font-size: 15px;
+}
+
+/* Soulignement actif sous Films ou Séries */
+.nav-gauche a.actif {
+    border-bottom: 3px solid #FFFFFF;
+    padding-bottom: 4px;
+}
+
+/* Partie droite : Connexion + Inscription */
+.nav-droite {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+/* Lien Connexion */
+.nav-droite a {
+    color: #FFFFFF;
+    text-decoration: none;
+    font-size: 15px;
+}
+
+/* Bouton Inscription */
+.nav-droite .btn-inscription {
+    background-color: #E50914;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 20px;
+    font-size: 15px;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.banniere-plateforme {
+    padding: 80px 20px 40px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.banniere-plateforme h2 {
+    font-size: 2rem;
+    font-weight: 800;
+    margin: 0;
+}
+
+.input-recherche{
+    background-color: #1A1A1A;
+    border: 1px solid #333333;
+    border-radius: 20px 0 0 20px;
+    padding: 8px 16px;
+    color: #FFFFFF;
+    font-size: 14px;
+    width: 220px;
+    outline: none;
+    height: 36px; /* hauteur fixe pour aligner au bouton de recherche */
+}
+
+.input-recherche::placeholder{
+    color: #555555;
+}
+
+.btn-recherche{
+    background-color: #1A1A1A;
+    border: 1px solid #333333;
+    border-left: none;
+    border-radius: 0 20px 20px 0;
+    padding: 8px 12px;
+    color: #FFFFFF;
+    cursor: pointer;
+    height: 36px; /* hauteur fixe pour aligner a la barre de recherche */
+}

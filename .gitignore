@@ -1,0 +1,4 @@
+libs/config.php
+ressources/uploads/*
+!ressources/uploads/.gitkeep
+.DS_Store
